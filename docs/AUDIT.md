@@ -1,0 +1,29 @@
+# Release audit
+
+Reviewed 2026-12-25. This is an experimental release of a customized Glasshouse 0.195.0 fork.
+
+## Findings and fixes
+
+| Finding | Status | Evidence |
+| --- | --- | --- |
+| Dashboard token disclosed through caps and artwork URLs | Fixed | Token removed from those responses. Targeted token-disclosure and sign-in checks pass. |
+| SSH-key changes could inherit local authentication exemptions | Fixed | Configured token, presented token and stricter Host guard are required. Targeted route checks pass. |
+| A retained deployment stage could reuse an old unpack directory | Fixed | Deployment creates a fresh unpack directory. Type, checksum and failure checks remain. |
+| Art-import cleanup and display hardlinks could fail | Fixed | Portable cleanup and a checksum-list hardlink loop. Offline import/conflict integration tests pass. |
+| Required artwork credit could disappear on Home | Fixed | Required credits render through textContent and receive glass styling. Art-state checks pass. |
+| Missing zsh broke installer tests on Linux | Fixed | POSIX sh remains required. Optional shells are checked only when installed. |
+| Credit-only artwork rendered an empty title pill | Fixed | Empty titles are hidden. Art-state regression check added. |
+| Verification implied tested manual recovery | Fixed | Manual backup recovery is explicitly untested. |
+| Deployment failure message assumed a backup existed | Fixed | Message now makes that assumption conditional. |
+| Failed SSH commands dumped the install script in errors | Fixed | Helper reports command exit status without printing the command. |
+| Temporary directory uses the project name | Refuted | Intentional project name, no personal information. |
+
+## Review limits
+
+Independent reviews drove the fixes above. The fifth Claude review identified no blocking findings within its supplied excerpts, then reported the small issues listed above. Its output identifies claude-opus-5-5. It did not run tools, verify hardware or review every file. Codex review attempts included authentication/runtime failures and earlier readable findings. Those findings drove fixes, but no successful final-tree Codex concurrence was collected. Actual upstream model attribution for those passes was not established. Cross-model concurrence on the final tree was not established, and the five-iteration audit limit was reached. This release is not certified clean.
+
+The latest full local suite passed 307 of 308 suites in 257 seconds on Node 26. The server-boot suite observed a 4.502-second stats response against a 4-second threshold. The cause is unresolved. A subsequent isolated server-boot run passed all phases, with slowest stats responses of 300 milliseconds or less. An earlier export passed all 308 suites. Every TV needs its own checks. Current targeted routes, sign-in, read-token, clock, art-state, derivative cleanup and 12 Python tests pass. CI runs the public tree on Node 20.
+
+The 415-work archive has independent image/label checksums, declared source rights and sanitized metadata. A secret scan found no leaks after narrow synthetic-fixture allowlists. Owner identifiers and private deployment files were excluded. Public GitHub hosting still identifies the hosting account.
+
+No TV was contacted during packaging. Neighbor installation, physical-remote input, ordinary power-on and cold boot, firmware recovery, streaming/Xbox playback and long-run OLED behavior remain per-device checks. Preserve stock Home fallback and follow [installation](NEIGHBOR-SETUP.md) and [recovery](RECOVERY.md).

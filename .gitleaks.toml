@@ -1,0 +1,17 @@
+[extend]
+useDefault = true
+
+# Only explicit public test strings and LG white-balance field IDs.
+[[allowlists]]
+description = "Synthetic IPTV/Jellyfin fixture token"
+regexTarget = "match"
+regexes = ['''(?i)(?:token|key)\s*(?:=|:)\s*['"]0123456789abcdef0123456789abcdef['"]''']
+paths = ['''^scripts/benchmark-timeshift-subs\.js$''', '''^test/test-home-search-jellyfin\.js$''', '''^test/test-iptv-timeshift-subs\.js$''']
+condition = "AND"
+
+[[allowlists]]
+description = "LG white-balance setting identifiers"
+regexTarget = "match"
+regexes = ['''(?i)key:\s*'whiteBalance(?:Red|Green|Blue)(?:10pt)?'.*''']
+paths = ['''^server/lib/lgsettings\.js$''']
+condition = "AND"
