@@ -12,6 +12,6 @@ condition = "AND"
 [[allowlists]]
 description = "LG white-balance setting identifiers"
 regexTarget = "match"
-regexes = ['''(?i)key:\s*'whiteBalance(?:Red|Green|Blue)(?:10pt)?'.*''']
+regexes = ['''(?i)(?:whiteBalance(?:Red|Green|Blue|Ire)(?:10pt)?|key:\s*'whiteBalance(?:Red|Green|Blue|Ire)(?:10pt)?'.*)''']
 paths = ['''^server/lib/lgsettings\.js$''']
 condition = "AND"
