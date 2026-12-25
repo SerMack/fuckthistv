@@ -6,6 +6,7 @@ Reviewed 2026-12-25. This is an experimental release of a customized Glasshouse 
 
 | Finding | Status | Evidence |
 | --- | --- | --- |
+| Linux dash failed inherited-socket cleanup | Fixed | Wrapper tests multi-digit redirection support and uses bash when required. Regression checks cover shell arguments and inherited descriptor 12. |
 | Dashboard token disclosed through caps and artwork URLs | Fixed | Token removed from those responses. Targeted token-disclosure and sign-in checks pass. |
 | SSH-key changes could inherit local authentication exemptions | Fixed | Configured token, presented token and stricter Host guard are required. Targeted route checks pass. |
 | A retained deployment stage could reuse an old unpack directory | Fixed | Deployment creates a fresh unpack directory. Type, checksum and failure checks remain. |
@@ -28,7 +29,7 @@ Independent reviews drove the fixes above. The fifth Claude review identified no
 
 The final full local suite passed all 308 suites in 183 seconds on Node 20.20.2, concurrency 2. Targeted routes, sign-in, read-token, clock, art-state, derivative cleanup and 12 Python tests pass. TypeScript, ES5 and QML checks pass.
 
-An earlier Node 26 run passed 307 of 308 suites in 257 seconds. The server-boot suite observed a 4.502-second stats response against a 4-second threshold. The cause is unresolved. An isolated server-boot rerun passed every phase, with slowest stats responses of 300 milliseconds or less. Every TV needs its own checks. CI checks the public tree on Node 20.
+An earlier Node 26 run passed 307 of 308 suites in 257 seconds. The server-boot suite observed a 4.502-second stats response against a 4-second threshold. The cause is unresolved. An isolated server-boot rerun passed every phase, with slowest stats responses of 300 milliseconds or less. Every TV needs its own checks. Initial Linux CI runs exposed dash rejecting multi-digit descriptor closure. The wrapper now detects that shell behavior and uses bash where needed. The Linux regression check verifies inherited descriptor 12 is closed. Final CI is pending.
 
 The 415-work archive has independent image/label checksums, declared source rights and sanitized metadata. A secret scan found no leaks after narrow synthetic-fixture allowlists. Owner identifiers and private deployment files were excluded. Public GitHub hosting still identifies the hosting account.
 

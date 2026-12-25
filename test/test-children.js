@@ -73,8 +73,7 @@ function inheritedChecks() {
     assert.equal(code, 0);
     assert.equal(out, 'a  b $HOME "q"\n', 'the program gets its arguments as given, found in PATH');
     console.log('  ✓ a long-lived child is started through sh with its arguments unchanged');
-    console.log('ALL test-children.js assertions passed!\n');
-    process.exit(0);
+    shellPortabilityChecks(run);
   });
 }
 
@@ -129,4 +128,29 @@ function oneShotChecks(next) {
       });
     });
   });
+}
+
+// The wrapper must work when /bin/sh is dash, as on GitHub's Linux runner.
+function shellPortabilityChecks(run) {
+  var fs = require('fs');
+  var cp = require('child_process');
+  var shells = ['/bin/sh', '/bin/bash', '/bin/dash'];
+  shells.forEach(function (shell) {
+    if (!fs.existsSync(shell)) return;
+    var result = cp.spawnSync(shell, run.args, { encoding: 'utf8' });
+    assert.equal(result.status, 0, shell + ': ' + result.stderr);
+    assert.equal(result.stdout, 'a  b $HOME "q"\n');
+  });
+  if (process.platform === 'linux') {
+    var file = fs.openSync('/dev/null', 'r');
+    var stdio = ['ignore', 'pipe', 'pipe'];
+    for (var i = 3; i <= 12; i++) stdio.push(file);
+    var command = children.withoutInherited('/bin/sh', ['-c', 'test ! -e /proc/$$/fd/12'], true);
+    var check = cp.spawnSync(command.cmd, command.args, { stdio: stdio });
+    fs.closeSync(file);
+    assert.equal(check.status, 0, 'inherited descriptor 12 is closed');
+  }
+  console.log('  ✓ sh, bash and dash preserve arguments and close inherited descriptors');
+  console.log('ALL test-children.js assertions passed!\n');
+  process.exit(0);
 }

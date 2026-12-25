@@ -162,6 +162,10 @@ function setGaps(gap, startupGap) {
  * let go of their copies as they exit.
  */
 var CLOSE_INHERITED = 'for f in /proc/$$/fd/*; do n=${f##*/}; [ "$n" -gt 2 ] 2>/dev/null && eval "exec $n>&-"; done; exec "$0" "$@"';
+// dash accepts only single-digit redirection descriptors. BusyBox ash on
+// supported TVs accepts higher ones. Fall back to bash on hosts using dash.
+var CLOSE_WITH_FALLBACK = 'if ! (eval "exec 10>&-") 2>/dev/null; then exec /bin/bash -c ' +
+  "'" + CLOSE_INHERITED + "'" + ' "$0" "$@"; fi; ' + CLOSE_INHERITED;
 
 // The program's path, looked up in PATH as spawn would, or '' where it is not found.
 function whereIs(cmd) {
@@ -188,7 +192,7 @@ function withoutInherited(cmd, args, always) {
   if (!always && !palmbus.retires()) return unchanged;
   var full = whereIs(cmd);
   if (!full || !fs.existsSync('/bin/sh')) return unchanged;
-  return { cmd: '/bin/sh', args: ['-c', CLOSE_INHERITED, full].concat(args) };
+  return { cmd: '/bin/sh', args: ['-c', CLOSE_WITH_FALLBACK, full].concat(args) };
 }
 
 module.exports = {
