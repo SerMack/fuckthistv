@@ -8,7 +8,9 @@ The original customized source was exercised on an LG G4 with webOS 11.2.0. Hist
 
 The export includes a separately verified 415-work art collection, 1,660 JPEGs, 415 labels and a public catalogue. Checksums validate image and label bytes. JPEG metadata was stripped without re-encoding pixels. Software source, license files and original source references are retained.
 
-TypeScript, ES5 compatibility and QML version checks passed locally. The neighbor helper passed 12 offline tests. An earlier export passed all 308 suites in 118 seconds on Node 26. The latest full run passed 307 of 308 suites in 257 seconds. The server-boot test failed its 4-second stats-response threshold with a 4.502-second response. The cause is unresolved. The server-boot suite subsequently passed in isolation, with slowest stats responses of 300 milliseconds or less. Targeted routes, sign-in, read-token, clock, art-state, derivative cleanup and neighbor import checks passed. These checks do not prove lower physical input latency.
+TypeScript, ES5 compatibility and QML version checks passed locally. The neighbor helper passed 12 offline tests. The final full local run passed all 308 suites in 183 seconds on Node 20.20.2 with concurrency 2 and a 120-second per-suite timeout. Targeted routes, sign-in, read-token, clock, art-state and derivative-cleanup checks passed.
+
+An earlier Node 26 run passed 307 of 308 suites in 257 seconds. Its server-boot test failed a 4-second stats-response threshold with a 4.502-second response. The cause is unresolved. An isolated Node 26 server-boot rerun passed, with slowest stats responses of 300 milliseconds or less. These local measurements do not establish physical input latency or performance on another TV.
 
 Independent reviews identified and led to fixes for token disclosure, deployment staging, import cleanup and artwork attribution. The final review also found shell-test portability and an empty title pill for credit-only artwork. Those fixes have local checks. Cross-model concurrence on the final tree was not established. See [audit status](AUDIT.md).
 

@@ -11,6 +11,10 @@ Reviewed 2026-12-25. This is an experimental release of a customized Glasshouse 
 | A retained deployment stage could reuse an old unpack directory | Fixed | Deployment creates a fresh unpack directory. Type, checksum and failure checks remain. |
 | Art-import cleanup and display hardlinks could fail | Fixed | Portable cleanup and a checksum-list hardlink loop. Offline import/conflict integration tests pass. |
 | Required artwork credit could disappear on Home | Fixed | Required credits render through textContent and receive glass styling. Art-state checks pass. |
+| Picture frame ignored its Fit setting | Fixed | Incoming frame inherits the configured fit value. QML checks pass. |
+| Collapsed screensaver hid required attribution | Fixed | Required-credit fallback stays visible while information is collapsed. QML checks pass. |
+| Homebrew guide claimed local-only initial control | Fixed | Guide discloses initial network access and token/telnet setup. |
+| Bundled native GPL code lacked its full license | Fixed | GPLv2 COPYING and explicit MIT exclusion are retained. |
 | Missing zsh broke installer tests on Linux | Fixed | POSIX sh remains required. Optional shells are checked only when installed. |
 | Credit-only artwork rendered an empty title pill | Fixed | Empty titles are hidden. Art-state regression check added. |
 | Verification implied tested manual recovery | Fixed | Manual backup recovery is explicitly untested. |
@@ -22,7 +26,9 @@ Reviewed 2026-12-25. This is an experimental release of a customized Glasshouse 
 
 Independent reviews drove the fixes above. The fifth Claude review identified no blocking findings within its supplied excerpts, then reported the small issues listed above. Its output identifies claude-opus-5-5. It did not run tools, verify hardware or review every file. Codex review attempts included authentication/runtime failures and earlier readable findings. Those findings drove fixes, but no successful final-tree Codex concurrence was collected. Actual upstream model attribution for those passes was not established. Cross-model concurrence on the final tree was not established, and the five-iteration audit limit was reached. This release is not certified clean.
 
-The latest full local suite passed 307 of 308 suites in 257 seconds on Node 26. The server-boot suite observed a 4.502-second stats response against a 4-second threshold. The cause is unresolved. A subsequent isolated server-boot run passed all phases, with slowest stats responses of 300 milliseconds or less. An earlier export passed all 308 suites. Every TV needs its own checks. Current targeted routes, sign-in, read-token, clock, art-state, derivative cleanup and 12 Python tests pass. CI runs the public tree on Node 20.
+The final full local suite passed all 308 suites in 183 seconds on Node 20.20.2, concurrency 2. Targeted routes, sign-in, read-token, clock, art-state, derivative cleanup and 12 Python tests pass. TypeScript, ES5 and QML checks pass.
+
+An earlier Node 26 run passed 307 of 308 suites in 257 seconds. The server-boot suite observed a 4.502-second stats response against a 4-second threshold. The cause is unresolved. An isolated server-boot rerun passed every phase, with slowest stats responses of 300 milliseconds or less. Every TV needs its own checks. CI checks the public tree on Node 20.
 
 The 415-work archive has independent image/label checksums, declared source rights and sanitized metadata. A secret scan found no leaks after narrow synthetic-fixture allowlists. Owner identifiers and private deployment files were excluded. Public GitHub hosting still identifies the hosting account.
 

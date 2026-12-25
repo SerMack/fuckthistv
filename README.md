@@ -23,7 +23,7 @@ The project keeps LG's existing OS and native apps. Their existing app data is l
 - `neighbor/tv.py` backs up TV state and imports checked artwork over key-based SSH.
 - `test/` and `scripts/` contain offline regression and compatibility checks.
 
-This experimental release has one unresolved timing-test failure and incomplete cross-model audit concurrence. See [release audit](docs/AUDIT.md).
+This experimental release passes 308 offline test suites. Neighbor installation and final cross-model audit concurrence remain unverified. See [release audit](docs/AUDIT.md).
 
 See [verification and limits](docs/VERIFICATION.md), [privacy](docs/PRIVACY.md) and [licenses](THIRD-PARTY-NOTICES.md).
 
